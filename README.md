@@ -1,4 +1,4 @@
-# PriceHawk 🦅
+# PriceHawk 
 
 An automated price tracker for electronics, built with **Spring Boot** for the
 Java Advanced Short-Burst Project (EhB, 2026-27).
