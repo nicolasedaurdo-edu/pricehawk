@@ -1,6 +1,8 @@
 package ehb.be.pricehawk.controller;
 
+import ehb.be.pricehawk.model.PriceRecord;
 import ehb.be.pricehawk.model.Product;
+import ehb.be.pricehawk.repository.PriceRecordRepository;
 import ehb.be.pricehawk.repository.ProductRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -15,9 +17,11 @@ import java.util.List;
 @RequestMapping("/products")
 public class ProductController {
     private final ProductRepository repo;
+    private final PriceRecordRepository priceRepo;
 
-    public ProductController(ProductRepository repo) {
+    public ProductController(ProductRepository repo, PriceRecordRepository priceRepo) {
         this.repo = repo;
+        this.priceRepo = priceRepo;
     }
 
     @GetMapping
@@ -35,5 +39,10 @@ public class ProductController {
     @ResponseStatus(HttpStatus.CREATED)
     public Product create(@RequestBody Product product) {
         return repo.save(product);
+    }
+
+    @GetMapping("/{id}/prices")
+    public List<PriceRecord> getPrices(@PathVariable Long id){
+        return priceRepo.findByProductIdOrderByCheckedAtAsc(id);
     }
 }

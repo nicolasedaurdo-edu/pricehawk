@@ -1,6 +1,8 @@
 package ehb.be.pricehawk;
 
+import ehb.be.pricehawk.model.PriceRecord;
 import ehb.be.pricehawk.model.Product;
+import ehb.be.pricehawk.repository.PriceRecordRepository;
 import ehb.be.pricehawk.repository.ProductRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -17,10 +19,13 @@ public class PricehawkApplication {
 	}
 
 	@Bean
-	CommandLineRunner seed(ProductRepository repo){
+	CommandLineRunner seed(ProductRepository repo, PriceRecordRepository priceRepo){
 		return args -> {
-			repo.save(new Product("iPhone 16 128GB", "Coolblue", "https://www.coolblue.be"));
+			Product iphone = repo.save(new Product("iPhone 16 128GB", "Coolblue", "https://www.coolblue.be"));
 			repo.save(new Product("PlayStation 5", "MediaMarkt", "https://www.mediamarkt.be"));
+			priceRepo.save(new PriceRecord(969.00, iphone));   // 3 preços falsos pra testar
+			priceRepo.save(new PriceRecord(949.00, iphone));
+			priceRepo.save(new PriceRecord(899.00, iphone));
 			System.out.println("Aantal producten in de databank: " + repo.count());
 		};
 	}
