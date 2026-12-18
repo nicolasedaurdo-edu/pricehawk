@@ -1,6 +1,7 @@
 package ehb.be.pricehawk.controller;
 
 import ehb.be.pricehawk.model.PriceRecord;
+import ehb.be.pricehawk.model.PriceStats;
 import ehb.be.pricehawk.model.Product;
 import ehb.be.pricehawk.repository.PriceRecordRepository;
 import ehb.be.pricehawk.repository.ProductRepository;
@@ -57,7 +58,36 @@ public class ProductController {
         return priceRepo.save(new PriceRecord(price, product));
     }
 
-    private Product findProduct(Long id) {                  //Help Methode om geen extra code uitvoeren
+    @GetMapping("/{id}/stats")
+    public PriceStats getStats(@PathVariable Long id) {
+        Product product = findProduct(id);
+        List<PriceRecord> prices = priceRepo.findByProductIdOrderByCheckedAtAsc(id);
+        if (prices.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Nog geen prijzen voor dit product");
+        }
+        double lowest = prices.stream()
+                .mapToDouble(PriceRecord::getPrice)
+                .min()
+                .orElseThrow();
+
+        double highest = prices.stream()
+                .mapToDouble(PriceRecord::getPrice)
+                .max()
+                .orElseThrow();
+
+        double average = prices.stream()
+                .mapToDouble(PriceRecord::getPrice)
+                .average()
+                .orElseThrow();
+        double latest = prices.get(prices.size() - 1).getPrice();
+
+        boolean priceDropped = prices.size() > 1
+                && latest < prices.get(prices.size() - 2).getPrice();
+
+        return new PriceStats(product.getName(), prices.size(), lowest, highest, average, latest, priceDropped);
+    }
+
+        private Product findProduct(Long id) {                  //Help Methode om geen extra code uitvoeren
         return repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product niet gevonden"));
     }
