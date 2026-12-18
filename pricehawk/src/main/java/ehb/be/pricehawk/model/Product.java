@@ -14,14 +14,16 @@ public class Product {
     private String name;
     private String shop;
     private String url;
+    private String priceSelector;
 
     public Product(){
     }
 
-    public Product(String name, String shop, String url) {
+    public Product(String name, String shop, String url, String priceSelector) {
         this.name = name;
         this.shop = shop;
         this.url = url;
+        this.priceSelector = priceSelector;
     }
 
     public long getId() {
@@ -50,5 +52,13 @@ public class Product {
 
     public void setUrl(String url) {
         this.url = url;
+    }
+
+    public String getPriceSelector() {
+        return priceSelector;
+    }
+
+    public void setPriceSelector(String priceSelector) {
+        this.priceSelector = priceSelector;
     }
 }

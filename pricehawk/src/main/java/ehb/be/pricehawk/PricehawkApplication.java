@@ -21,9 +21,12 @@ public class PricehawkApplication {
 	@Bean
 	CommandLineRunner seed(ProductRepository repo, PriceRecordRepository priceRepo){
 		return args -> {
-			Product iphone = repo.save(new Product("iPhone 16 128GB", "Coolblue", "https://www.coolblue.be"));
-			repo.save(new Product("PlayStation 5", "MediaMarkt", "https://www.mediamarkt.be"));
-			priceRepo.save(new PriceRecord(969.00, iphone));   // 3 preços falsos pra testar
+			Product iphone = repo.save(new Product("iPhone 16 128GB", "Coolblue", "https://www.coolblue.be", null));
+			repo.save(new Product("PlayStation 5", "MediaMarkt", "https://www.mediamarkt.be", null));
+			repo.save(new Product("A Light in the Attic", "Books to Scrape",
+					"https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+					".product_main .price_color"));
+			priceRepo.save(new PriceRecord(969.00, iphone));
 			priceRepo.save(new PriceRecord(949.00, iphone));
 			priceRepo.save(new PriceRecord(899.00, iphone));
 			System.out.println("Aantal producten in de databank: " + repo.count());
